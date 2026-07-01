@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DriveMarch · Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon"><i class="fas fa-car-side"></i></span>
+      <span class="brand-name">DRIVEMARCH</span>
+    </div>
+    <div class="sidebar-user">
+      <span class="user-avatar"><i class="fas fa-user-circle"></i></span>
+      <div class="user-info">
+        <span class="user-name">Marcos Silva</span>
+        <span class="user-role">Instrutor</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li class="active"><a href="index.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+        <li><a href="agenda.html"><i class="fas fa-calendar-alt"></i> Agenda</a></li>
+        <li><a href="financeiro.html"><i class="fas fa-coins"></i> Financeiro</a></li>
+        <li><a href="alunos.html"><i class="fas fa-users"></i> Alunos</a></li>
+        <li><a href="#"><i class="fas fa-chart-bar"></i> Relatórios</a></li>
+        <li><a href="#"><i class="fas fa-envelope"></i> Mensagens</a></li>
+        <li><a href="configuracoes.html"><i class="fas fa-cog"></i> Configurações</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-support">
+      <p><i class="fas fa-life-ring"></i> Precisa de ajuda?</p>
+      <span>Fale com o suporte</span>
+      <button class="btn-support">Abrir chamado</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <header class="top-header">
+      <div class="greeting">
+        <h1>Dashboard</h1>
+        <p>Bem-vindo(a) de volta, Marcos! Veja o resumo das suas atividades.</p>
+      </div>
+      <div class="header-actions">
+        <span class="notification"><i class="far fa-bell"></i></span>
+        <span class="avatar-small"><i class="fas fa-user-circle"></i></span>
+      </div>
+    </header>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="kpi-content">
+          <span class="kpi-label">Aulas hoje</span>
+          <span class="kpi-value">5</span>
+          <span class="kpi-sub">2 futuras</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="fas fa-user-graduate"></i></div>
+        <div class="kpi-content">
+          <span class="kpi-label">Alunos ativos</span>
+          <span class="kpi-value">28</span>
+          <span class="kpi-sub">+3 este mês</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="fas fa-money-bill-wave"></i></div>
+        <div class="kpi-content">
+          <span class="kpi-label">Ganho do mês</span>
+          <span class="kpi-value">R$ 4.680,00</span>
+          <span class="kpi-sub positive">+12% vs mês anterior</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="fas fa-star"></i></div>
+        <div class="kpi-content">
+          <span class="kpi-label">Avaliação média</span>
+          <span class="kpi-value">4,9</span>
+          <span class="kpi-sub">Excelente</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO COLUMNS -->
+    <div class="two-col">
+      <section class="card next-classes">
+        <div class="card-header">
+          <h2><i class="fas fa-clock"></i> Próximas aulas</h2>
+          <a href="agenda.html" class="link-ver-all">Ver todas <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <ul class="class-list">
+          <li><span class="time">08:00</span> <span class="student">Juliana Oliveira</span> <span class="category">Categoria B - Aula prática</span> <a href="#" class="link-ver">Ver</a></li>
+          <li><span class="time">10:00</span> <span class="student">Lucas Andrade</span> <span class="category">Categoria B - Aula prática</span> <a href="#" class="link-ver">Ver</a></li>
+          <li><span class="time">13:30</span> <span class="student">Beatriz Lima</span> <span class="category">Categoria A - Aula prática</span> <a href="#" class="link-ver">Ver</a></li>
+          <li><span class="time">15:30</span> <span class="student">Carlos Henrique</span> <span class="category">Categoria B - Aula prática</span> <a href="#" class="link-ver">Ver</a></li>
+          <li><span class="time">17:00</span> <span class="student">Tatiane Mendes</span> <span class="category">Categoria B - Aula prática</span> <a href="#" class="link-ver">Ver</a></li>
+        </ul>
+      </section>
+
+      <div class="right-col">
+        <section class="card finance-summary">
+          <div class="card-header">
+            <h2><i class="fas fa-chart-pie"></i> Resumo financeiro (mês)</h2>
+          </div>
+          <div class="finance-block">
+            <div class="finance-item">
+              <span class="finance-label">Ganho do mês</span>
+              <span class="finance-value">R$ 4.680,00</span>
+              <span class="finance-badge positive">+12% em relação ao mês anterior</span>
+            </div>
+            <div class="finance-item">
+              <span class="finance-label">Recebimentos</span>
+              <span class="finance-value">R$ 4.200,00</span>
+            </div>
+            <div class="finance-item">
+              <span class="finance-label">Pendentes</span>
+              <span class="finance-value">R$ 480,00</span>
+            </div>
+            <a href="financeiro.html" class="btn-finance">Ver financeiro <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </section>
+
+        <section class="card reviews">
+          <div class="card-header">
+            <h2><i class="fas fa-star"></i> Avaliações</h2>
+          </div>
+          <ul class="review-list">
+            <li><span class="review-student">Juliana Oliveira</span> <span class="review-date">10/06/2024</span> <span class="review-score">5,0</span></li>
+            <li><span class="review-student">Lucas Andrade</span> <span class="review-date">08/06/2024</span> <span class="review-score">4,8</span></li>
+            <li><span class="review-student">Beatriz Lima</span> <span class="review-date">08/06/2024</span> <span class="review-score">5,0</span></li>
+          </ul>
+          <div class="review-avg">
+            <span class="avg-label">Medida geral</span>
+            <span class="avg-score">4,9</span>
+            <span class="avg-badge">Excelente</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

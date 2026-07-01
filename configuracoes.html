@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DriveMarch · Configurações</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon"><i class="fas fa-car-side"></i></span>
+      <span class="brand-name">DRIVEMARCH</span>
+    </div>
+    <div class="sidebar-user">
+      <span class="user-avatar"><i class="fas fa-user-circle"></i></span>
+      <div class="user-info">
+        <span class="user-name">Marcos Silva</span>
+        <span class="user-role">Instrutor</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="index.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+        <li><a href="agenda.html"><i class="fas fa-calendar-alt"></i> Agenda</a></li>
+        <li><a href="financeiro.html"><i class="fas fa-coins"></i> Financeiro</a></li>
+        <li><a href="alunos.html"><i class="fas fa-users"></i> Alunos</a></li>
+        <li><a href="#"><i class="fas fa-chart-bar"></i> Relatórios</a></li>
+        <li><a href="#"><i class="fas fa-envelope"></i> Mensagens</a></li>
+        <li class="active"><a href="configuracoes.html"><i class="fas fa-cog"></i> Configurações</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-support">
+      <p><i class="fas fa-life-ring"></i> Precisa de ajuda?</p>
+      <span>Fale com o suporte</span>
+      <button class="btn-support">Abrir chamado</button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main-content">
+    <!-- CABEÇALHO -->
+    <header class="top-header">
+      <div class="greeting">
+        <h1>Configurações</h1>
+        <p>Gerencie suas informações pessoais e preferências.</p>
+      </div>
+      <div class="header-actions">
+        <span class="notification"><i class="far fa-bell"></i></span>
+        <span class="avatar-small"><i class="fas fa-user-circle"></i></span>
+      </div>
+    </header>
+
+    <!-- CONFIGURAÇÕES EM GRID -->
+    <div class="settings-grid">
+      
+      <!-- ===== CONFIGURAÇÕES PESSOAIS ===== -->
+      <section class="settings-card personal-info">
+        <div class="settings-card-header">
+          <h2><i class="fas fa-user-edit"></i> Configurações pessoais</h2>
+        </div>
+        <div class="settings-card-body">
+          <div class="settings-field">
+            <label>Nome completo:</label>
+            <span class="field-value" id="displayName">Marcos Silva</span>
+          </div>
+          <div class="settings-field">
+            <label>E-mail:</label>
+            <span class="field-value" id="displayEmail">marcos@drivemarch.com</span>
+          </div>
+          <div class="settings-field">
+            <label>Telefone:</label>
+            <span class="field-value" id="displayPhone">(11) 99999-9999</span>
+          </div>
+          <div class="settings-field">
+            <label>CPF:</label>
+            <span class="field-value" id="displayCpf">123.456.789-01</span>
+          </div>
+          <div class="settings-field">
+            <label>Agência:</label>
+            <span class="field-value" id="displayAgency">AB</span>
+          </div>
+          <div class="settings-field">
+            <label>Veículo:</label>
+            <span class="field-value" id="displayVehicle">Toyota Corolla - ABC1023</span>
+          </div>
+          <button class="btn-settings primary" onclick="openEditModal()">
+            <i class="fas fa-pen"></i> Editar informações
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== FOTO DO PERFIL ===== -->
+      <section class="settings-card profile-photo">
+        <div class="settings-card-header">
+          <h2><i class="fas fa-camera"></i> Foto do perfil</h2>
+        </div>
+        <div class="settings-card-body photo-section">
+          <div class="photo-preview">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <button class="btn-settings secondary" onclick="changePhoto()">
+            <i class="fas fa-upload"></i> Alterar foto
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== ALTERAR SENHA ===== -->
+      <section class="settings-card change-password">
+        <div class="settings-card-header">
+          <h2><i class="fas fa-lock"></i> Alterar senha</h2>
+          <span class="settings-subtitle">Mantenha sua conta segura</span>
+        </div>
+        <div class="settings-card-body">
+          <div class="settings-field">
+            <label>Senha atual:</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="currentPassword" placeholder="Digite sua senha atual" />
+              <button class="toggle-password" onclick="togglePassword('currentPassword')">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="settings-field">
+            <label>Nova senha:</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="newPassword" placeholder="Digite a nova senha" />
+              <button class="toggle-password" onclick="togglePassword('newPassword')">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="settings-field">
+            <label>Confirmar nova senha:</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="confirmPassword" placeholder="Confirme a nova senha" />
+              <button class="toggle-password" onclick="togglePassword('confirmPassword')">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button class="btn-settings primary" onclick="changePassword()">
+            <i class="fas fa-key"></i> Alterar senha
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== EXCLUIR CONTA ===== -->
+      <section class="settings-card danger-zone">
+        <div class="settings-card-header">
+          <h2><i class="fas fa-exclamation-triangle"></i> Excluir conta</h2>
+          <span class="settings-subtitle danger">Essa ação não pode ser desfeita.</span>
+        </div>
+        <div class="settings-card-body">
+          <p class="danger-text">
+            Ao excluir sua conta, todos os seus dados serão permanentemente removidos.
+            Você não poderá mais acessar sua conta ou recuperar suas informações.
+          </p>
+          <button class="btn-settings danger" onclick="deleteAccount()">
+            <i class="fas fa-trash-alt"></i> Excluir conta
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ===== MODAL EDITAR INFORMAÇÕES ===== -->
+<div id="editModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2><i class="fas fa-user-edit"></i> Editar informações pessoais</h2>
+      <span class="modal-close" onclick="closeEditModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form id="editForm" onsubmit="saveChanges(event)">
+        <div class="form-group">
+          <label>Nome completo:</label>
+          <input type="text" id="editName" value="Marcos Silva" />
+        </div>
+        <div class="form-group">
+          <label>E-mail:</label>
+          <input type="email" id="editEmail" value="marcos@drivemarch.com" />
+        </div>
+        <div class="form-group">
+          <label>Telefone:</label>
+          <input type="text" id="editPhone" value="(11) 99999-9999" />
+        </div>
+        <div class="form-group">
+          <label>CPF:</label>
+          <input type="text" id="editCpf" value="123.456.789-01" />
+        </div>
+        <div class="form-group">
+          <label>Agência:</label>
+          <input type="text" id="editAgency" value="AB" />
+        </div>
+        <div class="form-group">
+          <label>Veículo:</label>
+          <input type="text" id="editVehicle" value="Toyota Corolla - ABC1023" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-settings secondary" onclick="closeEditModal()">Cancelar</button>
+          <button type="submit" class="btn-settings primary">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL CONFIRMAR EXCLUSÃO ===== -->
+<div id="deleteModal" class="modal">
+  <div class="modal-content modal-danger">
+    <div class="modal-header">
+      <h2><i class="fas fa-exclamation-triangle" style="color: #c0392b;"></i> Confirmar exclusão</h2>
+      <span class="modal-close" onclick="closeDeleteModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <p style="font-size: 16px; margin-bottom: 20px;">
+        Tem certeza que deseja excluir sua conta permanentemente?
+      </p>
+      <p style="color: #6b859e; margin-bottom: 24px;">
+        Esta ação é irreversível e todos os seus dados serão perdidos.
+      </p>
+      <div class="form-actions">
+        <button type="button" class="btn-settings secondary" onclick="closeDeleteModal()">Cancelar</button>
+        <button type="button" class="btn-settings danger" onclick="confirmDelete()">
+          <i class="fas fa-trash-alt"></i> Sim, excluir minha conta
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

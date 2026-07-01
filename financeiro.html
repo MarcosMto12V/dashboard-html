@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DriveMarch · Financeiro</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon"><i class="fas fa-car-side"></i></span>
+      <span class="brand-name">DRIVEMARCH</span>
+    </div>
+    <div class="sidebar-user">
+      <span class="user-avatar"><i class="fas fa-user-circle"></i></span>
+      <div class="user-info">
+        <span class="user-name">Marcos Silva</span>
+        <span class="user-role">Instrutor</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="index.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+        <li><a href="agenda.html"><i class="fas fa-calendar-alt"></i> Agenda</a></li>
+        <li class="active"><a href="financeiro.html"><i class="fas fa-coins"></i> Financeiro</a></li>
+        <li><a href="alunos.html"><i class="fas fa-users"></i> Alunos</a></li>
+        <li><a href="#"><i class="fas fa-chart-bar"></i> Relatórios</a></li>
+        <li><a href="#"><i class="fas fa-envelope"></i> Mensagens</a></li>
+        <li><a href="configuracoes.html"><i class="fas fa-cog"></i> Configurações</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-support">
+      <p><i class="fas fa-life-ring"></i> Precisa de ajuda?</p>
+      <span>Fale com o suporte</span>
+      <button class="btn-support">Abrir chamado</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <header class="top-header">
+      <div class="greeting">
+        <h1>Financeiro</h1>
+        <p>Acompanhe seus ganhos, recebimentos e despesas.</p>
+      </div>
+      <div class="header-actions">
+        <span class="notification"><i class="far fa-bell"></i></span>
+        <span class="avatar-small"><i class="fas fa-user-circle"></i></span>
+      </div>
+    </header>
+
+    <!-- KPI CARDS -->
+    <section class="finance-kpi-grid">
+      <div class="finance-kpi-card">
+        <div class="finance-kpi-icon green"><i class="fas fa-arrow-up"></i></div>
+        <div class="finance-kpi-content">
+          <span class="finance-kpi-label">Ganho do mês</span>
+          <span class="finance-kpi-value">R$ 4.680,00</span>
+          <span class="finance-kpi-sub negative">-12% vs mês anterior</span>
+        </div>
+      </div>
+      <div class="finance-kpi-card">
+        <div class="finance-kpi-icon blue"><i class="fas fa-check-circle"></i></div>
+        <div class="finance-kpi-content">
+          <span class="finance-kpi-label">Recebidos</span>
+          <span class="finance-kpi-value">R$ 4.200,00</span>
+          <span class="finance-kpi-sub">69% do total</span>
+        </div>
+      </div>
+      <div class="finance-kpi-card">
+        <div class="finance-kpi-icon orange"><i class="fas fa-clock"></i></div>
+        <div class="finance-kpi-content">
+          <span class="finance-kpi-label">Pendentes</span>
+          <span class="finance-kpi-value">R$ 480,00</span>
+          <span class="finance-kpi-sub">11% do total</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO COLUMNS -->
+    <div class="finance-two-col">
+      <section class="card chart-card">
+        <div class="card-header">
+          <h2><i class="fas fa-chart-line"></i> Evolução dos ganhos</h2>
+        </div>
+        <div class="chart-container">
+          <canvas id="earningsChart"></canvas>
+        </div>
+        <div class="chart-labels">
+          <span>01/06</span>
+          <span>08/06</span>
+          <span>15/06</span>
+          <span>22/06</span>
+          <span>29/06</span>
+        </div>
+      </section>
+
+      <section class="card transactions">
+        <div class="card-header">
+          <h2><i class="fas fa-list-ul"></i> Últimas movimentações</h2>
+          <a href="#" class="link-ver-all">Ver todas <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <ul class="transaction-list">
+          <li>
+            <div class="transaction-info">
+              <span class="transaction-date">12/06/2024</span>
+              <span class="transaction-desc">Lucas Andrade - Aula prática</span>
+            </div>
+            <div class="transaction-right">
+              <span class="transaction-amount">R$ 150,00</span>
+              <span class="transaction-status paid">Pago</span>
+            </div>
+          </li>
+          <li>
+            <div class="transaction-info">
+              <span class="transaction-date">12/06/2024</span>
+              <span class="transaction-desc">Juliana Oliveira - Pacote 10 aulas</span>
+            </div>
+            <div class="transaction-right">
+              <span class="transaction-amount">R$ 320,00</span>
+              <span class="transaction-status paid">Pago</span>
+            </div>
+          </li>
+          <li>
+            <div class="transaction-info">
+              <span class="transaction-date">11/06/2024</span>
+              <span class="transaction-desc">Beatriz Lima - Aula prática</span>
+            </div>
+            <div class="transaction-right">
+              <span class="transaction-amount">R$ 150,00</span>
+              <span class="transaction-status paid">Pago</span>
+            </div>
+          </li>
+          <li>
+            <div class="transaction-info">
+              <span class="transaction-date">10/06/2024</span>
+              <span class="transaction-desc">Carlos Henrique - Aula prática</span>
+            </div>
+            <div class="transaction-right">
+              <span class="transaction-amount">R$ 150,00</span>
+              <span class="transaction-status paid">Pago</span>
+            </div>
+          </li>
+          <li>
+            <div class="transaction-info">
+              <span class="transaction-date">09/06/2024</span>
+              <span class="transaction-desc">Tatiane Mendes - Aula prática</span>
+            </div>
+            <div class="transaction-right">
+              <span class="transaction-amount">R$ 150,00</span>
+              <span class="transaction-status paid">Pago</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DriveMarch · Alunos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon"><i class="fas fa-car-side"></i></span>
+      <span class="brand-name">DRIVEMARCH</span>
+    </div>
+    <div class="sidebar-user">
+      <span class="user-avatar"><i class="fas fa-user-circle"></i></span>
+      <div class="user-info">
+        <span class="user-name">Marcos Silva</span>
+        <span class="user-role">Instrutor</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="index.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+        <li><a href="agenda.html"><i class="fas fa-calendar-alt"></i> Agenda</a></li>
+        <li><a href="financeiro.html"><i class="fas fa-coins"></i> Financeiro</a></li>
+        <li class="active"><a href="alunos.html"><i class="fas fa-users"></i> Alunos</a></li>
+        <li><a href="#"><i class="fas fa-chart-bar"></i> Relatórios</a></li>
+        <li><a href="#"><i class="fas fa-envelope"></i> Mensagens</a></li>
+        <li><a href="configuracoes.html"><i class="fas fa-cog"></i> Configurações</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-support">
+      <p><i class="fas fa-life-ring"></i> Precisa de ajuda?</p>
+      <span>Fale com o suporte</span>
+      <button class="btn-support">Abrir chamado</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <header class="top-header">
+      <div class="greeting">
+        <h1>Alunos</h1>
+        <p>Gerencie seus alunos.</p>
+      </div>
+      <div class="header-actions">
+        <span class="notification"><i class="far fa-bell"></i></span>
+        <span class="avatar-small"><i class="fas fa-user-circle"></i></span>
+      </div>
+    </header>
+
+    <!-- BARRA DE BUSCA E FILTROS -->
+    <div class="students-toolbar">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Buscar aluno..." />
+      </div>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="active">Ativos</button>
+        <button class="filter-btn" data-filter="inactive">Inativos</button>
+      </div>
+      <button class="btn-new-student"><i class="fas fa-plus-circle"></i> Novo aluno</button>
+    </div>
+
+    <!-- LISTA DE ALUNOS -->
+    <section class="students-grid" id="studentsGrid">
+      <!-- Aluno 1 -->
+      <div class="student-card" data-status="active">
+        <div class="student-card-header">
+          <div class="student-avatar">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="student-main-info">
+            <h3 class="student-name">Lucas Andrade</h3>
+            <span class="student-category">Categoria B</span>
+          </div>
+          <span class="student-status active">Ativo</span>
+        </div>
+        <div class="student-card-body">
+          <div class="student-stats">
+            <div class="stat-item">
+              <span class="stat-label">Aulas</span>
+              <span class="stat-value">12</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Progresso</span>
+              <span class="stat-value">75%</span>
+            </div>
+          </div>
+          <div class="student-actions">
+            <button class="btn-student-action" onclick="showStudentDetail('Lucas Andrade')">
+              <i class="fas fa-user"></i> Resumo
+            </button>
+            <button class="btn-student-action" onclick="showStudentClasses('Lucas Andrade')">
+              <i class="fas fa-calendar-alt"></i> Aulas
+            </button>
+            <button class="btn-student-action" onclick="showStudentFinance('Lucas Andrade')">
+              <i class="fas fa-coins"></i> Financeiro
+            </button>
+          </div>
+        </div>
+        <div class="student-card-footer">
+          <button class="btn-view-profile" onclick="viewFullProfile('Lucas Andrade')">
+            Ver perfil completo <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Aluno 2 -->
+      <div class="student-card" data-status="active">
+        <div class="student-card-header">
+          <div class="student-avatar">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="student-main-info">
+            <h3 class="student-name">Juliana Oliveira</h3>
+            <span class="student-category">Categoria B</span>
+          </div>
+          <span class="student-status active">Ativo</span>
+        </div>
+        <div class="student-card-body">
+          <div class="student-stats">
+            <div class="stat-item">
+              <span class="stat-label">Aulas</span>
+              <span class="stat-value">8</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Progresso</span>
+              <span class="stat-value   
